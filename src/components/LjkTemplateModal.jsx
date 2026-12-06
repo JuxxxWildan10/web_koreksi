@@ -19,7 +19,7 @@ export default function LjkTemplateModal({ isOpen, onClose, examMeta, answerKey,
     renderCanonicalLjkToCanvas(canvas, null);
     const a = document.createElement('a');
     a.href = canvas.toDataURL('image/png');
-    a.download = 'template-ljk-50-soal-abcd.png';
+    a.download = 'template-ljk-50-soal-abcde.png';
     a.click();
   };
 
@@ -46,7 +46,7 @@ export default function LjkTemplateModal({ isOpen, onClose, examMeta, answerKey,
       <div className="modal-card modal-lg no-print">
         <div className="modal-header">
           <div>
-            <h2>Template Lembar Jawaban UAS (50 Soal ABCD)</h2>
+            <h2>Template Lembar Jawaban UAS (50 Soal A–E)</h2>
             <p className="muted-sm">
               Cetak langsung ukuran A4 atau unduh PNG. 4 kotak hitam di sudut berfungsi sebagai penanda
               kalibrasi otomatis kamera.

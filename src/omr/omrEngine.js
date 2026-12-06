@@ -439,7 +439,8 @@ export function classifyOptionFromScores(scoresMap, sensitivity = 'normal') {
   );
   const best = entries[0];
   const second = entries[1];
-  const baseline = (entries[2].score + entries[3].score) / 2;
+  const rest = entries.slice(2);
+  const baseline = rest.reduce((sum, e) => sum + e.score, 0) / Math.max(1, rest.length);
 
   if (best.score < preset.minBest || best.score - baseline < preset.minDelta) {
     return {

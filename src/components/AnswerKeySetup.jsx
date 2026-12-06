@@ -61,7 +61,7 @@ export default function AnswerKeySetup({
       if (count === 0) {
         setStatusMsg({
           type: 'error',
-          text: `File "${file.name}" tidak berisi format kunci A/B/C/D yang dikenali.`,
+          text: `File "${file.name}" tidak berisi format kunci A/B/C/D/E yang dikenali.`,
         });
       } else {
         setAnswerKey(key);
@@ -106,7 +106,7 @@ export default function AnswerKeySetup({
   const handleDownloadSampleCsv = () => {
     const sampleRows = ['no,kunci'];
     for (let i = 1; i <= TOTAL_QUESTIONS; i++) {
-      const ans = answerKey[i - 1] || OPTIONS[(i * 3 + 1) % 4];
+      const ans = answerKey[i - 1] || OPTIONS[(i * 3 + 1) % OPTIONS.length];
       sampleRows.push(`${i},${ans}`);
     }
     const blob = new Blob([sampleRows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
@@ -119,7 +119,7 @@ export default function AnswerKeySetup({
   };
 
   const handleFillDemoKey = () => {
-    const demo = Array.from({ length: TOTAL_QUESTIONS }, (_, i) => OPTIONS[(i * 7 + 3) % 4]);
+    const demo = Array.from({ length: TOTAL_QUESTIONS }, (_, i) => OPTIONS[(i * 7 + 3) % OPTIONS.length]);
     setAnswerKey(demo);
     setStatusMsg({
       type: 'success',
@@ -239,7 +239,7 @@ export default function AnswerKeySetup({
                 rows={3}
                 value={pasteText}
                 onChange={(e) => setPasteText(e.target.value)}
-                placeholder="Contoh: ABCDABCD... (50 huruf) atau 1.A 2.B 3.C 4.D ..."
+                placeholder="Contoh: ABCDEABCDE... (50 huruf) atau 1.A 2.B 3.C 4.D 5.E ..."
               />
               <div className="btn-row">
                 <button type="button" className="btn btn-secondary" onClick={handleApplyPaste}>
@@ -271,7 +271,7 @@ export default function AnswerKeySetup({
         <div className="card-header">
           <div>
             <h2>Grid Kunci Jawaban (1 – 50)</h2>
-            <p className="muted-sm">Klik huruf A/B/C/D untuk mengisi atau mengubah kunci.</p>
+            <p className="muted-sm">Klik huruf A/B/C/D/E untuk mengisi atau mengubah kunci.</p>
           </div>
           <div className="key-header-actions">
             <span className={`badge ${filledCount === 50 ? 'badge-success' : 'badge-warning'}`}>
@@ -299,6 +299,7 @@ export default function AnswerKeySetup({
                 <span>B</span>
                 <span>C</span>
                 <span>D</span>
+                <span>E</span>
               </div>
               {Array.from({ length: 25 }, (_, offset) => {
                 const idx = startIdx + offset;

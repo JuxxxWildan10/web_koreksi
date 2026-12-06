@@ -3,7 +3,7 @@ import { TOTAL_QUESTIONS, OPTIONS, renderCanonicalLjkToCanvas } from '../omr/ljk
 /**
  * Parse teacher's answer key from arbitrary text, CSV, or JSON string.
  * Supports:
- * - "ABCDABCD..." (50 letters)
+ * - "ABCDEABCDE..." (50 letters)
  * - "1.A 2.B 3.C ..." or "1: A\n2: B"
  * - CSV rows: "1,A\n2,B" or "no,kunci\n1,A"
  * - JSON array: ["A","B",...] or object {"1":"A",...}
@@ -35,8 +35,8 @@ export function parseAnswerKeyText(rawText) {
     }
   }
 
-  // Try numbered pairs like "1.A", "1,B", "1: C", "01 - D", "1) A"
-  const numberedRegex = /(?:^|[\s,;|])0?(\d{1,2})\s*[.:,\-)\t ]+\s*([A-Da-d])(?=$|[\s,;|])/gm;
+  // Try numbered pairs like "1.A", "1,B", "1: C", "01 - D", "1) E"
+  const numberedRegex = /(?:^|[\s,;|])0?(\d{1,2})\s*[.:,\-)\t ]+\s*([A-Ea-e])(?=$|[\s,;|])/gm;
   let match;
   let numberedHits = 0;
   while ((match = numberedRegex.exec(text)) !== null) {
@@ -52,14 +52,14 @@ export function parseAnswerKeyText(rawText) {
     return { key: result, count: result.filter(Boolean).length };
   }
 
-  // Fallback: extract sequential A/B/C/D tokens (e.g. "ABCDABCD..." or "A B C D ...")
+  // Fallback: extract sequential A/B/C/D/E tokens (e.g. "ABCDEABCDE..." or "A B C D E ...")
   // Remove header lines containing words like no/nomor/soal/kunci/jawaban/answer/key first
   const cleaned = text
     .split(/\r?\n/)
     .filter((line) => !/^\s*(no|nomor|soal|kunci|jawaban|answer|key)\b/i.test(line))
     .join('\n')
     .toUpperCase();
-  const letters = cleaned.match(/[ABCD]/g) || [];
+  const letters = cleaned.match(/[ABCDE]/g) || [];
   for (let i = 0; i < Math.min(TOTAL_QUESTIONS, letters.length); i++) {
     result[i] = letters[i];
   }
@@ -72,7 +72,7 @@ export function parseAnswerKeyText(rawText) {
  */
 export function generateSampleStudentSheetDataUrl(answerKey, targetAccuracy = 0.84, simulateCamera = true) {
   const answers = Array.from({ length: TOTAL_QUESTIONS }, (_, i) => {
-    const correct = answerKey[i] || OPTIONS[i % 4];
+    const correct = answerKey[i] || OPTIONS[i % OPTIONS.length];
     const r = Math.random();
     if (r < targetAccuracy) return correct;
     if (r < 0.96) {

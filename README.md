@@ -1,12 +1,12 @@
-# KoreksiUAS — Pemindai & Koreksi Jawaban 50 Soal (A/B/C/D)
+# KoreksiUAS — Pemindai & Koreksi Jawaban 50 Soal (A–E)
 
-Aplikasi web OMR (*Optical Mark Recognition*) berbasis React + Vite + HTML5 Canvas untuk mengoreksi lembar jawaban ujian (50 soal pilihan ganda A/B/C/D) secara otomatis langsung di browser.
+Aplikasi web OMR (*Optical Mark Recognition*) berbasis React + Vite + HTML5 Canvas untuk mengoreksi lembar jawaban ujian (50 soal pilihan ganda A/B/C/D/E) secara otomatis langsung di browser.
 
 ## Fitur Utama
 
-1. **Upload / Input Kunci Jawaban Guru (50 Soal A/B/C/D)**
+1. **Upload / Input Kunci Jawaban Guru (50 Soal A/B/C/D/E)**
    - Upload file `.csv`, `.txt`, atau `.json` (beserta tombol unduh contoh CSV).
-   - Tempel teks cepat (`1.A 2.B ...`, hasil copy dari Excel, atau deret 50 huruf `ABCD...`).
+   - Tempel teks cepat (`1.A 2.B ...`, hasil copy dari Excel, atau deret 50 huruf `ABCDE...`).
    - Scan langsung foto LJK kunci jawaban milik guru.
    - Grid interaktif 1–50 dan penyimpanan otomatis di `localStorage`.
 
@@ -32,3 +32,4 @@ npm run dev
 ## Deploy ke Vercel
 
 Proyek ini sudah dilengkapi `vercel.json` untuk Vite SPA. Hubungkan repositori GitHub ini di Vercel dan deploy langsung (Build Command: `npm run build`, Output Directory: `dist`).
+

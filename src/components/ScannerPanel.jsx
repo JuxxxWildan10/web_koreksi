@@ -573,7 +573,7 @@ export default function ScannerPanel({
                 <div>
                   <h3>Rincian 50 Nomor Soal</h3>
                   <p className="muted-sm">
-                    Klik huruf A/B/C/D pada baris soal jika perlu koreksi manual dari bacaan kamera.
+                    Klik huruf A/B/C/D/E pada baris soal jika perlu koreksi manual dari bacaan kamera.
                   </p>
                 </div>
               </div>

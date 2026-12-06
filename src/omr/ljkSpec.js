@@ -2,7 +2,7 @@
 // Canonical warped answer-grid canvas dimensions: 1000 x 1250 px.
 
 export const TOTAL_QUESTIONS = 50;
-export const OPTIONS = ['A', 'B', 'C', 'D'];
+export const OPTIONS = ['A', 'B', 'C', 'D', 'E'];
 
 export const LJK_CANONICAL = {
   width: 1000,
@@ -14,21 +14,21 @@ export const LJK_CANONICAL = {
     br: { x: 958, y: 1208 },
     bl: { x: 42, y: 1208 },
   },
-  bubbleRadius: 15,
+  bubbleRadius: 14,
   rowStep: 43,
   yStart: 138,
   headerY: 94,
   leftCol: {
-    boxX: 78,
-    boxW: 398,
-    numX: 112,
-    optionX: [185, 265, 345, 425],
+    boxX: 74,
+    boxW: 406,
+    numX: 104,
+    optionX: [166, 232, 298, 364, 430],
   },
   rightCol: {
-    boxX: 524,
-    boxW: 398,
-    numX: 558,
-    optionX: [631, 711, 791, 871],
+    boxX: 520,
+    boxW: 406,
+    numX: 550,
+    optionX: [612, 678, 744, 810, 876],
   },
 };
 
@@ -89,7 +89,7 @@ export function renderCanonicalLjkToCanvas(canvas, filledAnswers = null, options
   ctx.font = 'bold 20px Inter, Arial, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('LEMBAR JAWABAN UAS (50 SOAL)', width / 2, 42);
+  ctx.fillText('LEMBAR JAWABAN UAS (50 SOAL A-E)', width / 2, 42);
 
   if (options.studentLabel) {
     ctx.fillStyle = '#475569';

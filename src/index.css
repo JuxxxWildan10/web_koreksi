@@ -486,10 +486,10 @@ textarea:focus {
 
 .key-row {
   display: grid;
-  grid-template-columns: 36px repeat(4, 1fr);
+  grid-template-columns: 32px repeat(5, 1fr);
   align-items: center;
   gap: 4px;
-  padding: 4px 8px;
+  padding: 4px 7px;
   border-bottom: 1px solid #f1f5f9;
 }
 
@@ -1291,9 +1291,9 @@ textarea:focus {
   }
 
   .mini-opt {
-    width: 24px;
+    width: 22px;
     height: 24px;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
   }
 
   .modal-backdrop {
